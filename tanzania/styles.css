@@ -697,6 +697,7 @@ button {
 .service-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
+  row-gap: 1px;
 }
 
 .service-card {
@@ -709,6 +710,10 @@ button {
 }
 
 .service-card:last-child {
+  border-right: 1px solid var(--white-line);
+}
+
+.service-card:nth-child(4n) {
   border-right: 1px solid var(--white-line);
 }
 
@@ -778,6 +783,174 @@ button {
 
 .card-link span {
   font-size: 16px;
+}
+
+.recovery-process {
+  background: var(--paper);
+}
+
+.process-intro {
+  align-items: end;
+  display: grid;
+  gap: 9vw;
+  grid-template-columns: 1fr 0.75fr;
+  margin-bottom: 64px;
+}
+
+.process-intro > p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 0 0 6px;
+}
+
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.process-step {
+  border-left: 1px solid var(--line);
+  min-height: 240px;
+  padding: 24px 28px;
+}
+
+.process-step:last-child {
+  border-right: 1px solid var(--line);
+}
+
+.process-step > span,
+.commitment-card small {
+  color: #77827f;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.process-step h3,
+.arrears-card h3,
+.commitment-card h3 {
+  font-family: var(--font-display);
+}
+
+.process-step h3 {
+  font-size: 20px;
+  margin: 46px 0 14px;
+}
+
+.process-step p,
+.commitment-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.recovery-detail-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 70px;
+}
+
+.arrears-card,
+.commitment-card {
+  border-radius: 10px;
+  padding: 38px;
+}
+
+.arrears-card {
+  background: white;
+  border: 1px solid var(--line);
+}
+
+.arrears-card h3 {
+  font-size: 25px;
+  margin: 0 0 24px;
+}
+
+.arrears-card div {
+  border-top: 1px solid var(--line);
+  display: flex;
+  font-size: 13px;
+  justify-content: space-between;
+  padding: 13px 0;
+}
+
+.arrears-card div span {
+  color: var(--muted);
+}
+
+.commitment-card {
+  background: var(--lime);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.commitment-card small {
+  color: rgba(8, 47, 42, 0.58);
+}
+
+.commitment-card h3 {
+  font-size: clamp(28px, 3vw, 42px);
+  line-height: 1.15;
+  margin: 24px 0 16px;
+}
+
+.commitment-card p {
+  color: rgba(8, 47, 42, 0.7);
+  margin: 0;
+}
+
+.commercial-terms {
+  background: var(--forest);
+  color: white;
+}
+
+.terms-grid {
+  display: grid;
+  gap: 9vw;
+  grid-template-columns: 0.8fr 1fr;
+}
+
+.terms-heading > p:last-child,
+.terms-note {
+  color: rgba(255, 255, 255, 0.56);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.terms-heading > p:last-child {
+  max-width: 530px;
+}
+
+.terms-list div {
+  align-items: center;
+  border-top: 1px solid var(--white-line);
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  padding: 18px 0;
+}
+
+.terms-list span {
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 13px;
+}
+
+.terms-list strong {
+  color: var(--lime);
+  font-family: var(--font-display);
+  font-size: 15px;
+  text-align: right;
+}
+
+.terms-note {
+  border-top: 1px solid var(--white-line);
+  margin: 55px 0 0;
+  max-width: 980px;
+  padding-top: 28px;
 }
 
 .approach {
@@ -1122,6 +1295,18 @@ button {
     border-right: 1px solid var(--white-line);
   }
 
+  .service-card:nth-child(even) {
+    border-right: 1px solid var(--white-line);
+  }
+
+  .process-steps {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .process-step:nth-child(2) {
+    border-right: 1px solid var(--line);
+  }
+
   .service-card {
     min-height: 360px;
   }
@@ -1222,9 +1407,15 @@ button {
 
   .about-grid,
   .services-head,
+  .process-intro,
   .approach-grid,
+  .terms-grid,
   .client-intro,
   .contact-section {
+    grid-template-columns: 1fr;
+  }
+
+  .recovery-detail-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1359,6 +1550,34 @@ button {
   .service-card:nth-child(2) {
     border-right: 1px solid var(--white-line);
     min-height: 330px;
+  }
+
+  .process-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .process-step,
+  .process-step:nth-child(2) {
+    border-right: 1px solid var(--line);
+  }
+
+  .recovery-detail-grid {
+    margin-top: 40px;
+  }
+
+  .arrears-card,
+  .commitment-card {
+    padding: 28px 22px;
+  }
+
+  .terms-list div {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .terms-list strong {
+    text-align: left;
   }
 
   .form-row {
